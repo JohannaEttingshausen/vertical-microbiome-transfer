@@ -1,0 +1,26 @@
+---
+title: "README"
+output: html_document
+date: "2026-11-30"
+---
+
+# Gut Microbiome & Functional Perturbation Analysis in Mice
+
+Reproducible R analysis pipeline evaluating taxonomic composition, KEGG functional profiles, antibiotic resistance genes (ARGs), and host cytokine responses across maternal/pup treatment groups.
+
+## Repository Structure
+- `R/00_config_and_helpers.R` — Global paths, sample exclusions, color palettes, ggplot themes, and LMM wrappers.
+- `R/01_preprocess_taxonomy.R` — Phyloseq preprocessing, litter exclusion, and GTDB taxonomy cleanup.
+- `R/02_preprocess_functions.R` — KEGG matrix quality control and CPM normalization.
+- `R/03_kegg_annotations.R` — KEGG REST API annotation retrieval (`KO`, `KM`, `KP`).
+- `R/04_taxonomic_diversity.R` — Shannon alpha diversity (LMM), segmented stacked barplots, and CLR-Euclidean dbRDA + forest plots.
+- `R/05_taxonomic_heatmaps.R` — Differential abundance heatmaps (`CLR` delta vs. isolator-matched `Neg`, BH-adjusted LMM).
+- `R/06_functional_analysis.R` — Functional alpha diversity, `log1p(CPM)` Bray-Curtis dbRDA, and top-shifted KEGG heatmaps.
+- `R/07_function_to_species.R` — Gene-cluster-to-MAG mapping for specific functional modules (e.g., *MprF*) and species-level `log2FC` heatmaps.
+- `R/08_arg_analysis.R` — ARG richness and antibiotic-class `ComplexHeatmap` visualizations.
+- `R/09_cytokine_msd.R` — MSD cytokine boxplots and isolator-matched `%` change heatmaps.
+
+## Usage
+1. Open `mouse-analysis.Rproj` in RStudio so the working directory is set to the repository root.
+2. Place raw input files (`relative_abundance_phyloseq.RData`, `sample_data.csv`, `KM/KO/KP_count_matrix.tsv`, `read_counts.tsv`, `metagenomicspecies.tab`, `combined_annotations.tab`, `all_genes_cluster.tsv`, `pups_ARG_tables.xlsx`, and `meso_mouse`) into `data/raw/`.
+3. Run scripts sequentially from `R/01_preprocess_taxonomy.R` through `R/09_cytokine_msd.R`.
